@@ -41,14 +41,14 @@ public class UserService {
         List<Patient> users = em.createQuery("SELECT u FROM Patient u WHERE u.nomP = :username", Patient.class)
                 .setParameter("username", username)
                 .getResultList();
-        return users.isEmpty() ? null : users.getFirst();
+        return users.isEmpty() ? null : users.get(0);
     }
 
     public Patient trouverParEmail(String email) {
         List<Patient> users = em.createQuery("SELECT u FROM Patient u WHERE u.emailP = :email", Patient.class)
                 .setParameter("email", email)
                 .getResultList();
-        return users.isEmpty() ? null : users.getFirst();
+        return users.isEmpty() ? null : users.get(0);
     }
 
     public List<Patient> trouverParRole(String role) {
