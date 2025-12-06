@@ -55,7 +55,7 @@ public class Patient {
     }
     
     public void ajouterRendezvous(Rendezvous rv) {
-        // Ajouter le rendez-vous à la liste
+        // Ajouter le rendez-vous a la liste
         this.rendezvousList.add(rv);
 
         // Associer le patient au rendez-vous

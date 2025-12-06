@@ -2,7 +2,7 @@ package com.enit.backoffice.projet.services;
 
 import java.util.List;
 
-import com.enit.backoffice.project.entities.User;
+import com.enit.backoffice.project.entities.Patient;
 
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -14,45 +14,45 @@ public class UserService {
     @PersistenceContext
     private EntityManager em;
 
-    public void ajouterUser(User user) {
+    public void ajouterUser(Patient user) {
         em.persist(user);
     }
 
-    public User trouverUser(Long id) {
-        return em.find(User.class, id);
+    public Patient trouverUser(Long id) {
+        return em.find(Patient.class, id);
     }
 
-    public void mettreAJourUser(User user) {
+    public void mettreAJourUser(Patient user) {
         em.merge(user);
     }
 
     public void supprimerUser(Long id) {
-        User user = em.find(User.class, id);
+        Patient user = em.find(Patient.class, id);
         if (user != null) {
             em.remove(user);
         }
     }
 
-    public List<User> listerUsers() {
-        return em.createQuery("SELECT u FROM User u", User.class).getResultList();
+    public List<Patient> listerUsers() {
+        return em.createQuery("SELECT u FROM Patient u", Patient.class).getResultList();
     }
 
-    public User trouverParUsername(String username) {
-        List<User> users = em.createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
+    public Patient trouverParUsername(String username) {
+        List<Patient> users = em.createQuery("SELECT u FROM Patient u WHERE u.nomP = :username", Patient.class)
                 .setParameter("username", username)
                 .getResultList();
         return users.isEmpty() ? null : users.get(0);
     }
 
-    public User trouverParEmail(String email) {
-        List<User> users = em.createQuery("SELECT u FROM User u WHERE u.email = :email", User.class)
+    public Patient trouverParEmail(String email) {
+        List<Patient> users = em.createQuery("SELECT u FROM Patient u WHERE u.emailP = :email", Patient.class)
                 .setParameter("email", email)
                 .getResultList();
         return users.isEmpty() ? null : users.get(0);
     }
 
-    public List<User> trouverParRole(String role) {
-        return em.createQuery("SELECT u FROM User u WHERE u.role = :role", User.class)
+    public List<Patient> trouverParRole(String role) {
+        return em.createQuery("SELECT u FROM Patient u WHERE u.recouvrementP = :role", Patient.class)
                 .setParameter("role", role)
                 .getResultList();
     }
